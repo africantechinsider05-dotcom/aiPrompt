@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DojoOS — Pitch for USA Martial Arts</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --black:#08090C;
+  --dark:#0F1117;
+  --surface:#161920;
+  --border:#22263A;
+  --red:#E83A52;
+  --gold:#F5A623;
+  --green:#2ECC8F;
+  --text:#F0F2F8;
+  --muted:#7A8099;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--black);color:var(--text);overflow-x:hidden;}
+
+/* NOISE TEXTURE */
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:0;opacity:0.4;
+}
+
+/* HERO */
+.hero{
+  min-height:100vh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;padding:6rem 2rem 4rem;
+  position:relative;overflow:hidden;
+}
+.hero::after{
+  content:'';position:absolute;
+  width:700px;height:700px;border-radius:50%;
+  background:radial-gradient(circle,rgba(232,58,82,0.12) 0%,transparent 70%);
+  top:50%;left:50%;transform:translate(-50%,-60%);
+  pointer-events:none;
+}
+
+.badge-pill{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  background:rgba(232,58,82,0.1);border:1px solid rgba(232,58,82,0.25);
+  border-radius:999px;padding:0.4rem 1rem;
+  font-size:0.78rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;
+  color:var(--red);margin-bottom:2rem;
+  animation:fadeDown 0.6s ease both;
+}
+.dot-pulse{
+  width:7px;height:7px;border-radius:50%;background:var(--red);
+  animation:pulse 1.5s ease infinite;
+}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.5;transform:scale(0.7);}}
+
+.hero-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(4.5rem,12vw,10rem);
+  line-height:0.9;letter-spacing:2px;
+  animation:fadeDown 0.7s 0.1s ease both;
+}
+.hero-title .red{color:var(--red);}
+.hero-sub{
+  font-size:clamp(1rem,2vw,1.3rem);font-weight:300;
+  color:var(--muted);max-width:560px;margin:1.5rem auto 0;
+  line-height:1.7;animation:fadeDown 0.7s 0.2s ease both;
+}
+.hero-sub strong{color:var(--text);font-weight:600;}
+
+.hero-actions{
+  display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;
+  margin-top:2.5rem;animation:fadeDown 0.7s 0.3s ease both;
+}
+.btn{
+  font-family:'DM Sans',sans-serif;font-weight:600;font-size:0.95rem;
+  padding:0.85rem 2rem;border-radius:10px;border:none;cursor:pointer;
+  text-decoration:none;display:inline-block;transition:all 0.2s;
+}
+.btn-primary{background:var(--red);color:white;}
+.btn-primary:hover{background:#c42f45;transform:translateY(-2px);}
+.btn-outline{background:transparent;color:var(--text);border:1px solid var(--border);}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold);}
+
+.scroll-hint{
+  position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);
+  font-size:0.75rem;color:var(--muted);letter-spacing:2px;text-transform:uppercase;
+  display:flex;flex-direction:column;align-items:center;gap:0.5rem;
+  animation:fadeDown 1s 0.5s ease both;
+}
+.scroll-arrow{width:1px;height:40px;background:linear-gradient(to bottom,var(--muted),transparent);}
+
+@keyframes fadeDown{from{opacity:0;transform:translateY(-16px);}to{opacity:1;transform:translateY(0);}}
+
+/* PROBLEM SECTION */
+.section{padding:6rem 2rem;max-width:1100px;margin:0 auto;}
+.section-tag{
+  font-size:0.72rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;
+  color:var(--red);margin-bottom:1rem;
+}
+.section-title{
+  font-family:'Syne',sans-serif;font-size:clamp(1.8rem,4vw,3rem);
+  font-weight:800;line-height:1.15;margin-bottom:1.5rem;
+}
+.section-body{font-size:1rem;color:var(--muted);line-height:1.8;max-width:640px;}
+
+.problem-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
+  background:var(--border);border-radius:16px;overflow:hidden;margin-top:3rem;
+}
+.problem-item{
+  background:var(--dark);padding:2rem;
+  transition:background 0.2s;
+}
+.problem-item:hover{background:var(--surface);}
+.problem-icon{font-size:2rem;margin-bottom:1rem;}
+.problem-title{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:0.5rem;}
+.problem-desc{font-size:0.875rem;color:var(--muted);line-height:1.7;}
+
+/* SOLUTION / FEATURES */
+.features-section{
+  background:var(--dark);border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  padding:6rem 2rem;
+}
+.features-inner{max-width:1100px;margin:0 auto;}
+.features-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem;
+}
+.feature-card{
+  background:var(--black);border:1px solid var(--border);
+  border-radius:14px;padding:1.75rem;
+  transition:border-color 0.2s,transform 0.2s;
+  position:relative;overflow:hidden;
+}
+.feature-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:var(--red);transform:scaleX(0);transform-origin:left;
+  transition:transform 0.3s;
+}
+.feature-card:hover{border-color:rgba(232,58,82,0.3);transform:translateY(-4px);}
+.feature-card:hover::before{transform:scaleX(1);}
+.feature-emoji{font-size:1.75rem;margin-bottom:1rem;}
+.feature-name{font-family:'Syne',sans-serif;font-size:1.05rem;font-weight:700;margin-bottom:0.5rem;}
+.feature-desc{font-size:0.85rem;color:var(--muted);line-height:1.7;}
+
+/* WHAT CHANGES */
+.compare-section{padding:6rem 2rem;max-width:1100px;margin:0 auto;}
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:3rem;}
+.compare-card{border-radius:14px;padding:2rem;}
+.compare-card.before{
+  background:rgba(255,255,255,0.02);
+  border:1px solid var(--border);
+}
+.compare-card.after{
+  background:rgba(232,58,82,0.05);
+  border:1px solid rgba(232,58,82,0.2);
+}
+.compare-label{
+  font-size:0.72rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;
+  margin-bottom:1.25rem;padding-bottom:0.75rem;border-bottom:1px solid var(--border);
+}
+.compare-card.before .compare-label{color:var(--muted);}
+.compare-card.after .compare-label{color:var(--red);}
+.compare-item{
+  display:flex;align-items:flex-start;gap:0.75rem;
+  font-size:0.9rem;padding:0.6rem 0;
+  border-bottom:1px solid rgba(255,255,255,0.04);
+  color:var(--muted);line-height:1.5;
+}
+.compare-item:last-child{border-bottom:none;}
+.compare-item .ci{flex-shrink:0;margin-top:2px;}
+
+/* PRICING */
+.pricing-section{
+  background:var(--dark);border-top:1px solid var(--border);
+  padding:6rem 2rem;
+}
+.pricing-inner{max-width:800px;margin:0 auto;text-align:center;}
+.price-card{
+  background:var(--black);border:1px solid var(--border);
+  border-radius:20px;padding:3rem;margin-top:3rem;
+  position:relative;overflow:hidden;
+}
+.price-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(to right,var(--red),var(--gold));
+}
+.price-eyebrow{
+  font-size:0.75rem;font-weight:600;letter-spacing:3px;
+  text-transform:uppercase;color:var(--gold);margin-bottom:1rem;
+}
+.price-amount{
+  font-family:'Bebas Neue',sans-serif;font-size:5rem;
+  line-height:1;color:var(--text);
+}
+.price-amount span{font-size:2rem;color:var(--muted);}
+.price-note{font-size:0.85rem;color:var(--muted);margin-top:0.5rem;}
+.price-features{
+  display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;
+  margin:2rem 0;text-align:left;
+}
+.price-feat{
+  display:flex;align-items:center;gap:0.75rem;
+  font-size:0.9rem;color:var(--text);
+}
+.price-feat::before{content:'✓';color:var(--green);font-weight:700;}
+
+/* FOUNDER */
+.founder-section{padding:6rem 2rem;max-width:700px;margin:0 auto;text-align:center;}
+.founder-avatar{
+  width:72px;height:72px;border-radius:50%;
+  background:linear-gradient(135deg,var(--red),var(--gold));
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;
+  color:white;margin:0 auto 1.5rem;
+}
+.founder-quote{
+  font-size:1.15rem;color:var(--muted);line-height:1.8;
+  font-style:italic;margin-bottom:1.5rem;
+}
+.founder-quote strong{color:var(--text);font-style:normal;}
+.founder-name{font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;}
+.founder-role{font-size:0.82rem;color:var(--muted);margin-top:0.25rem;}
+
+/* CTA SECTION */
+.cta-section{
+  padding:6rem 2rem;text-align:center;
+  background:var(--dark);border-top:1px solid var(--border);
+  position:relative;overflow:hidden;
+}
+.cta-section::before{
+  content:'';position:absolute;
+  width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(circle,rgba(232,58,82,0.1) 0%,transparent 70%);
+  top:50%;left:50%;transform:translate(-50%,-50%);
+  pointer-events:none;
+}
+.cta-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(3rem,8vw,6rem);
+  line-height:0.95;letter-spacing:2px;margin-bottom:1.5rem;
+}
+.cta-title .accent{color:var(--red);}
+.cta-sub{font-size:1rem;color:var(--muted);max-width:480px;margin:0 auto 2.5rem;}
+
+/* FOOTER */
+footer{
+  padding:2rem;text-align:center;
+  border-top:1px solid var(--border);
+  font-size:0.8rem;color:var(--muted);
+}
+
+/* DIVIDER */
+.divider{
+  width:40px;height:3px;background:var(--red);
+  margin:1rem 0 1.5rem;border-radius:2px;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .problem-grid,.features-grid,.compare-grid,.price-features{grid-template-columns:1fr;}
+  .hero-title{font-size:5rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="badge-pill"><div class="dot-pulse"></div> Built for USA Martial Arts · Bronx, NY</div>
+  <h1 class="hero-title">DOJO<span class="red">OS</span></h1>
+  <p class="hero-sub">
+    A <strong>modern management system</strong> built specifically for your dojo. Students, parents, payments, schedules, and attendance — all in one place.
+  </p>
+  <div class="hero-actions">
+    <a href="dojo-manager.html" class="btn btn-primary">▶ View Live Demo</a>
+    <a href="#features" class="btn btn-outline">See What's Included</a>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-arrow"></div>
+    Scroll to learn more
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<div class="section">
+  <div class="section-tag">The Problem</div>
+  <h2 class="section-title">Running a dojo on paper<br>is costing you money.</h2>
+  <p class="section-body">Most martial arts schools in the Bronx manage everything manually — cash payments tracked in notebooks, schedules on whiteboards, attendance on paper. It works until it doesn't.</p>
+  <div class="divider"></div>
+  <div class="problem-grid">
+    <div class="problem-item">
+      <div class="problem-icon">💸</div>
+      <div class="problem-title">Missed Payments</div>
+      <div class="problem-desc">Without automatic tracking, late and missed payments go unnoticed for weeks. Money walks out the door.</div>
+    </div>
+    <div class="problem-item">
+      <div class="problem-icon">📋</div>
+      <div class="problem-title">No Student Records</div>
+      <div class="problem-desc">Belt ranks, contact info, attendance history — scattered across notebooks and memory. One injury and you're scrambling.</div>
+    </div>
+    <div class="problem-item">
+      <div class="problem-icon">📞</div>
+      <div class="problem-title">Parent Communication Gaps</div>
+      <div class="problem-desc">Parents have no visibility into their child's progress, attendance, or upcoming dues. Trust erodes over time.</div>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<div class="features-section" id="features">
+  <div class="features-inner">
+    <div class="section-tag">The Solution</div>
+    <h2 class="section-title">Everything your dojo needs.<br>Nothing it doesn't.</h2>
+    <p class="section-body" style="color:var(--muted);">DojoOS is purpose-built for small martial arts schools. No bloated software. No monthly SaaS fees to some tech company that's never seen a dojo.</p>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-emoji">🥋</div>
+        <div class="feature-name">Student Profiles</div>
+        <div class="feature-desc">Full profile per student — name, age, belt rank, discipline, attendance history, and notes. Everything in one click.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-emoji">👨‍👩‍👧</div>
+        <div class="feature-name">Parent Directory</div>
+        <div class="feature-desc">Every parent linked to their child. Contact info, billing status, and enrollment history always at your fingertips.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-emoji">💳</div>
+        <div class="feature-name">Membership Plans</div>
+        <div class="feature-desc">Basic, Standard, and Elite tiers with automatic renewal tracking. Know exactly who's paid and who hasn't.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-emoji">💰</div>
+        <div class="feature-name">Payment Tracking</div>
+        <div class="feature-desc">Record cash, card, Zelle, or Venmo payments instantly. Overdue alerts so you never miss a collection again.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-emoji">🗓</div>
+        <div class="feature-name">Class Schedule</div>
+        <div class="feature-desc">Visual weekly calendar for all disciplines. Kickboxing, Taekwondo, Karate, Judo, MMA — color-coded and clear.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-emoji">✅</div>
+        <div class="feature-name">Attendance</div>
+        <div class="feature-desc">Mark students present or absent in seconds. Monthly rates calculated automatically. No more paper rosters.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BEFORE / AFTER -->
+<div class="compare-section">
+  <div class="section-tag">Before vs After</div>
+  <h2 class="section-title">What changes when<br>you use DojoOS.</h2>
+  <div class="compare-grid">
+    <div class="compare-card before">
+      <div class="compare-label">❌ Without DojoOS</div>
+      <div class="compare-item"><span class="ci">📓</span> Payment records in a notebook or Excel</div>
+      <div class="compare-item"><span class="ci">🤷</span> Can't remember who owes what</div>
+      <div class="compare-item"><span class="ci">📞</span> Calling parents manually to follow up</div>
+      <div class="compare-item"><span class="ci">🗒️</span> Attendance on paper, lost or forgotten</div>
+      <div class="compare-item"><span class="ci">🧠</span> Belt ranks and student info from memory</div>
+      <div class="compare-item"><span class="ci">😓</span> Stressful end-of-month payment chasing</div>
+    </div>
+    <div class="compare-card after">
+      <div class="compare-label">✅ With DojoOS</div>
+      <div class="compare-item"><span class="ci" style="color:var(--green);">✓</span> Every payment logged instantly with history</div>
+      <div class="compare-item"><span class="ci" style="color:var(--green);">✓</span> Overdue alerts show up automatically</div>
+      <div class="compare-item"><span class="ci" style="color:var(--green);">✓</span> Parent contact always one tap away</div>
+      <div class="compare-item"><span class="ci" style="color:var(--green);">✓</span> Digital attendance with monthly averages</div>
+      <div class="compare-item"><span class="ci" style="color:var(--green);">✓</span> Full student profile with belt & progress</div>
+      <div class="compare-item"><span class="ci" style="color:var(--green);">✓</span> Dashboard shows everything at a glance</div>
+    </div>
+  </div>
+</div>
+
+<!-- PRICING -->
+<div class="pricing-section">
+  <div class="pricing-inner">
+    <div class="section-tag" style="text-align:center;">Investment</div>
+    <h2 class="section-title">Simple, fair pricing.<br>No surprises.</h2>
+    <div class="price-card">
+      <div class="price-eyebrow">🎯 One-Time Setup — Special Intro Offer</div>
+      <div class="price-amount">$499<span>/once</span></div>
+      <div class="price-note">Then just $49/month for hosting, updates & support</div>
+      <div class="price-features">
+        <div class="price-feat">Full student & parent management</div>
+        <div class="price-feat">Payment tracking & overdue alerts</div>
+        <div class="price-feat">Membership plan management</div>
+        <div class="price-feat">Weekly class schedule</div>
+        <div class="price-feat">Digital attendance system</div>
+        <div class="price-feat">Mobile-friendly on any device</div>
+        <div class="price-feat">1-on-1 setup & training included</div>
+        <div class="price-feat">30-day money-back guarantee</div>
+      </div>
+      <a href="#contact" class="btn btn-primary" style="width:100%;text-align:center;padding:1rem;">Get Started — Book a Demo</a>
+      <p style="font-size:0.78rem;color:var(--muted);margin-top:1rem;text-align:center;">Compare to Mindbody ($129/mo) or Jackrabbit ($49–$179/mo) — tools built for gyms, not dojos.</p>
+    </div>
+  </div>
+</div>
+
+<!-- FOUNDER NOTE -->
+<div class="founder-section">
+  <div class="founder-avatar">IS</div>
+  <p class="founder-quote">
+    "I walked into USA Martial Arts and saw a 5-star business being run on paper. <strong>You've already done the hardest part</strong> — building a dojo people love. Let me build the system that helps you run it like the business it is."
+  </p>
+  <div class="founder-name">Issac</div>
+  <div class="founder-role">Developer & Founder · DojoOS</div>
+</div>
+
+<!-- CTA -->
+<div class="cta-section" id="contact">
+  <h2 class="cta-title">READY TO<br><span class="accent">MODERNIZE</span><br>YOUR DOJO?</h2>
+  <p class="cta-sub">Takes 10 minutes to demo. Zero risk. If you don't love it, you pay nothing.</p>
+  <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+    <a href="dojo-manager.html" class="btn btn-primary" style="font-size:1rem;padding:1rem 2.5rem;">▶ View the Demo</a>
+    <a href="tel:7189944300" class="btn btn-outline" style="font-size:1rem;padding:1rem 2.5rem;">📞 Call the Dojo</a>
+  </div>
+  <p style="margin-top:2rem;font-size:0.82rem;color:var(--muted);">2704 White Plains Rd, Bronx, NY 10467 · (718) 994-4300</p>
+</div>
+
+<footer>
+  © 2026 DojoOS — Built for USA Martial Arts Fitness Center · Bronx, NY
+</footer>
+
+<script>
+// Scroll animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+    }
+  });
+}, {threshold: 0.1});
+
+document.querySelectorAll('.problem-item, .feature-card, .compare-card, .price-card').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(20px)';
+  el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
